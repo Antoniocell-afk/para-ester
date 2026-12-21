@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ester 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #392044, #160d20 65%, #090610);
+    color: #fff0f6;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+      radial-gradient(2px 2px at 70% 20%, #ffd6ed, transparent),
+      radial-gradient(2px 2px at 40% 80%, #fff, transparent),
+      radial-gradient(2px 2px at 85% 65%, #ffd6ed, transparent);
+    background-size: 180px 180px;
+    animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+.petal {
+    position: fixed;
+    top: -30px;
+    color: #ff9bc9;
+    font-size: 18px;
+    animation: fall linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: min(92%, 650px);
+    margin: auto;
+    padding: 35px 0 60px;
+}
+
+h1 {
+    font-family: 'Cinzel Decorative', cursive;
+    color: #ffd1e8;
+    font-size: clamp(24px, 5vw, 36px);
+    text-shadow: 0 0 15px #ff72b5;
+}
+
+.subtitle {
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+    color: #ffb9dc;
+}
+
+.card {
+    background: rgba(255, 225, 240, .08);
+    border: 1px solid rgba(255, 180, 220, .45);
+    border-radius: 22px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: 0 0 25px rgba(255, 105, 180, .15);
+    backdrop-filter: blur(8px);
+}
+
+.message {
+    font-size: 21px;
+    line-height: 1.65;
+    text-align: left;
+    white-space: pre-line;
+}
+
+button {
+    border: 1px solid #ffc2df;
+    border-radius: 30px;
+    padding: 13px 24px;
+    margin: 10px 5px;
+    background: linear-gradient(135deg, #f77eb5, #a94b91);
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #d75a9e;
+    transition: .3s;
+    animation: pulse 2s infinite;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 25px #ff9bce;
+}
+
+@keyframes pulse {
+    50% { box-shadow: 0 0 23px #ff9bce; }
+}
+
+.hidden {
+    display: none;
+}
+
+.appear {
+    animation: appear .9s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.photo-frame {
+    display: inline-block;
+    padding: 9px;
+    margin: 15px auto;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ffd1e8, #a84d91, #ffe5f2);
+    box-shadow: 0 0 25px #e77bb8;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 12px #e77bb8; }
+    to { box-shadow: 0 0 30px #ffb6dc; }
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    max-width: 390px;
+    max-height: 570px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.memory-text {
+    font-size: 22px;
+    line-height: 1.7;
+    color: #ffe0ee;
+    text-align: center;
+    white-space: pre-line;
+}
+
+.signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+    color: #ffb5d8;
+    margin-top: 25px;
+}
+
+audio {
+    width: 100%;
+    margin-top: 12px;
+}
+
+input[type="file"] {
+    max-width: 100%;
+    color: #ffe0ee;
+    margin: 10px;
+}
+
+.footer {
+    color: #e9b4d0;
+    font-size: 17px;
+    margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+<h1>Para el amor de mi vida 💗</h1>
+<div class="subtitle">Bajo la misma luna... 🌙</div>
+
+<div class="card">
+    <p>Una pequeña sorpresa hecha con mucho cariño para ti. 💕</p>
+
+    <button onclick="abrirCarta()">💌 Abrir carta</button>
+</div>
+
+<div id="carta" class="hidden">
+
+    <div class="card appear">
+        <h1>Mi amor hermoso 💖</h1>
+
+        <div class="message">Oas mi Amor 💖 quería decirte que gracias a Dios hoy cumplimos un mecesito mas 💕 y pesar que no nos vimos todos los días quiero que sepas que siempre pensé en ti 💖 y todos los días me hiciste muchísima falta 🥺 pero a pesar de eso mi amor por ti no a disminuido al contrario ah incrementado muchisimo mi Amor beshooo 💕por que para mi tu eres el AMOR de mi vida y si no es contigo que no sea con nadie, por que tu eres mi persona favorita, mi mejor amiga, y mi NOVIA y no quiero que esto cambie 💖 por q yo TE AMO muchisimo Amo cada cosa de ti Tus Ojos bellísimos, Tú sonrisa contagiosa, Tú personalidad, Tus chistes negros 🥰 , Tu madurez ,Tu inteligencia , Tu dedicación a todo, Tus mordidas💖Tus besos, Tus abrazos, Tus palabras TODO de ti siento que no me alcanzan las palabras para expresar todo el Amor de tengo hacia ti AMOR por que enserio TE amo muchisimo mi camellito Hermosho 😙 en fin TE AMO Ester🩷.</div>
+
+        <div class="signature">Te amo, Ester 💗</div>
+    </div>
+
+    <button onclick="mostrarDetalle()">💌 Un detallito más</button>
+
+    <div id="detalle" class="card hidden">
+        <h1>Algo que quiero decirte... 💗</h1>
+
+        <div class="message">También quería decirte que 😅 a pesar q casi no demuestro mi cariño por chat pero quiero que sepas que Te Amo Ester te pido perdón si no demuestro mi cariño o te hago pensar que soy simple pero no 😅 yo en serio Te Amo y solo con pensar en vos me pongo nervioso y a veces no se como expresarme y es algo malo mío y te pido perdón amor :c pero enserio Te Amo amoi y muchísimo y estoy trabajando en eso 😁</div>
+
+        <div class="signature">Con todo mi cariño 💕</div>
+    </div>
+
+    <button onclick="mostrarRecuerdos()">📸 Recuerdos</button>
+
+    <div id="recuerdos" class="card hidden">
+        <h1>Nuestros recuerdos 💗</h1>
+
+        <div class="photo-frame">
+            <img src="ester.jpg.jpeg" alt="Un recuerdo especial de Ester">
+        </div>
+
+        <div class="memory-text">Ester sin importar el tiempo y las dificultades que aiga en el camino te amare te amare de la manera mas sincera posible las palabras me quedan cortan para expresarte el amor que tengo hacia ti pero te lo demostraré con acciones no con palabras te amo de la manera mas verdadera posible te amo Ester🩷 y siempre lo are nunca me cansare de decirtelo TE AMO🩷 </div>
+
+        <div class="signature">Siempre tú y yo... 🌙</div>
+    </div>
+
+    <button onclick="volverLeer()">💗 Volver a leer</button>
+
+</div>
+
+<div class="card">
+    <h2 style="color:#ffc5df;">🎵 Nuestra canción</h2>
+
+    <audio id="musica" controls loop>
+        <source src="hotline bling (billie Version).mp3" type="audio/mpeg">
+        Tu navegador no admite audio.
+    </audio>
+
+    <p>Si no carga, puedes seleccionar tu canción aquí:</p>
+    <input type="file" id="archivoMusica" accept="audio/*">
+</div>
+
+<div class="footer">
+    Hecho con mucho cariño 💗<br>
+    Bajo la misma luna... 🌙
+</div>
+
+</div>
+
+<script>
+function abrirCarta() {
+    document.getElementById("carta").classList.remove("hidden");
+    document.getElementById("carta").classList.add("appear");
+
+    document.getElementById("carta").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function mostrarDetalle() {
+    const detalle = document.getElementById("detalle");
+    detalle.classList.toggle("hidden");
+
+    if (!detalle.classList.contains("hidden")) {
+        detalle.classList.add("appear");
+        detalle.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+}
+
+function mostrarRecuerdos() {
+    const recuerdos = document.getElementById("recuerdos");
+    recuerdos.classList.toggle("hidden");
+
+    if (!recuerdos.classList.contains("hidden")) {
+        recuerdos.classList.add("appear");
+        recuerdos.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+}
+
+function volverLeer() {
+    document.getElementById("detalle").classList.add("hidden");
+    document.getElementById("recuerdos").classList.add("hidden");
+
+    document.getElementById("carta").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+const archivoMusica = document.getElementById("archivoMusica");
+const musica = document.getElementById("musica");
+
+archivoMusica.addEventListener("change", function() {
+    const archivo = this.files[0];
+
+    if (archivo) {
+        musica.src = URL.createObjectURL(archivo);
+        musica.play().catch(() => {
+            alert("Pulsa reproducir para escuchar la canción.");
+        });
+    }
+});
+
+// Pétalos animados
+function crearPetalo() {
+    const petalo = document.createElement("div");
+    petalo.className = "petal";
+    petalo.textContent = "🌸";
+
+    petalo.style.left = Math.random() * 100 + "vw";
+    petalo.style.animationDuration = (5 + Math.random() * 7) + "s";
+    petalo.style.opacity = Math.random() * 0.7 + 0.3;
+    petalo.style.fontSize = (12 + Math.random() * 15) + "px";
+
+    document.body.appendChild(petalo);
+
+    setTimeout(() => petalo.remove(), 12000);
+}
+
+setInterval(crearPetalo, 650);
+</script>
+
+</body>
+</html>
